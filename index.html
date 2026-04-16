@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şifahane Sağlık Kabini - Gaziantep Evde Sağlık</title>
+    
+    <!-- Tailwind CSS (Modern ve hızlı tasarım için) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome (İkonlar için) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Yapılandırması ve Özel Renkler -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0F3460', /* Güven veren koyu lacivert */
+                        secondary: '#E94560', /* Dikkat çekici vurgu rengi */
+                        lightBlue: '#F4F9F9', /* Göz yormayan arka plan */
+                        whatsapp: '#25D366'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Yumuşak kaydırma efekti */
+        html { scroll-behavior: smooth; }
+        
+        /* Hero bölümü arka plan karartması */
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 52, 96, 0.8), rgba(15, 52, 96, 0.9)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* WhatsApp Butonu Animasyonu */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-btn {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-lightBlue antialiased">
+
+    <!-- Üst Bilgi Çubuğu (Top Bar) -->
+    <div class="bg-primary text-white text-sm py-2 hidden md:block">
+        <div class="container mx-auto px-4 flex justify-between items-center max-w-6xl">
+            <div class="flex items-center space-x-4">
+                <span><i class="fas fa-map-marker-alt text-secondary mr-2"></i> Kuzeyşehir, Şehitkamil / Gaziantep</span>
+                <span><i class="far fa-clock text-secondary mr-2"></i> 7/24 Kesintisiz Hizmet</span>
+            </div>
+            <div>
+                <a href="tel:+905474272327" class="hover:text-secondary transition"><i class="fas fa-phone-alt mr-2"></i> 0 547 427 23 27</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasyon (Navbar) -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-bold text-primary flex items-center">
+                    <i class="fas fa-heartbeat text-secondary text-3xl mr-2"></i>
+                    ŞİFAHANE<span class="text-gray-600 font-light ml-2 text-xl mt-1">SAĞLIK KABİNİ</span>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="text-gray-600 hover:text-primary font-medium transition">Ana Sayfa</a>
+                    <a href="#hakkimizda" class="text-gray-600 hover:text-primary font-medium transition">Hakkımızda</a>
+                    <a href="#hizmetler" class="text-gray-600 hover:text-primary font-medium transition">Hizmetlerimiz</a>
+                    <a href="#iletisim" class="text-gray-600 hover:text-primary font-medium transition">İletişim</a>
+                    <a href="tel:+905474272327" class="bg-primary text-white px-6 py-2 rounded-full font-medium hover:bg-opacity-90 transition shadow-lg">Hemen Ara</a>
+                </div>
+
+                <!-- Mobil Menü Butonu -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-primary text-2xl focus:outline-none">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobil Menü (Gizli başlar) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Ana Sayfa</a>
+                <a href="#hakkimizda" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Hakkımızda</a>
+                <a href="#hizmetler" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Hizmetlerimiz</a>
+                <a href="#iletisim" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">İletişim</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Bölümü -->
+    <header class="hero-bg text-white py-32 md:py-48">
+        <div class="container mx-auto px-4 text-center max-w-4xl">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Evinizin Konforunda, <br><span class="text-secondary">Güvenilir Sağlık Hizmeti</span></h1>
+            <p class="text-2xl md:text-3xl font-semibold mb-4 text-white">"Siz arayın biz gelelim, tedavinizi evinizde yapalım."</p>
+            <p class="text-lg md:text-xl mb-10 text-gray-200">Gaziantep'te hastaneye gitmenize gerek kalmadan, uzman sağlık ekibimizle profesyonel tedavi ve bakım hizmetini kapınıza getiriyoruz.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="tel:+905474272327" class="bg-secondary hover:bg-red-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transition transform hover:-translate-y-1 text-lg">
+                    <i class="fas fa-phone-volume mr-2"></i> Acil Çağrı Bırakın
+                </a>
+                <a href="#hizmetler" class="bg-white hover:bg-gray-100 text-primary font-bold py-4 px-8 rounded-full shadow-lg transition transform hover:-translate-y-1 text-lg">
+                    Hizmetlerimizi İnceleyin
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bilgi Kartları (Gaziantep Vurgusu) -->
+    <section class="relative -mt-16 z-10 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Kart 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl text-center border-b-4 border-primary">
+                    <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Gaziantep'in Her Yerine</h3>
+                    <p class="text-gray-600">Başta Şehitkamil (Kuzeyşehir) ve Şahinbey olmak üzere tüm çevre bölgelere hızlı ve güvenilir erişim sağlıyoruz.</p>
+                </div>
+                <!-- Kart 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl text-center border-b-4 border-secondary">
+                    <div class="bg-red-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-secondary text-2xl">
+                        <i class="fas fa-user-nurse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Uzman Kadro</h3>
+                    <p class="text-gray-600">Deneyimli ve alanında uzman sağlık personellerimizle her zaman yanınızdayız.</p>
+                </div>
+                <!-- Kart 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl text-center border-b-4 border-primary">
+                    <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">7/24 Hizmet</h3>
+                    <p class="text-gray-600">Sağlık bekletilemez. İhtiyaç duyduğunuz her an, gece gündüz demeden hizmetinizdeyiz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hakkımızda Bölümü -->
+    <section id="hakkimizda" class="py-20 bg-lightBlue">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Evde Sağlık Ekibi" class="rounded-2xl shadow-2xl">
+                </div>
+                <div class="md:w-1/2">
+                    <h4 class="text-secondary font-bold tracking-wider uppercase mb-2">Hakkımızda</h4>
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">Ailenizden Biri Gibi Yanınızdayız</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Gaziantep merkezli ofisimizde, hastalarımızın kendi ev ortamlarında, alıştıkları konforda sağlık hizmeti almalarını sağlamak amacıyla yola çıktık. Hastane enfeksiyonu riskinden uzak, stres olmadan iyileşme sürecinizi destekliyoruz.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-secondary mt-1 mr-3 text-xl"></i>
+                            <span class="text-gray-700 font-medium">Birebir ve kişiselleştirilmiş hasta bakımı.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-secondary mt-1 mr-3 text-xl"></i>
+                            <span class="text-gray-700 font-medium">Modern tıbbi cihazlar ve steril malzemeler.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-secondary mt-1 mr-3 text-xl"></i>
+                            <span class="text-gray-700 font-medium">Hasta ve hasta yakını psikolojisini anlayan güler yüzlü ekip.</span>
+                        </li>
+                    </ul>
+                    <a href="#iletisim" class="inline-block border-2 border-primary text-primary font-bold py-3 px-8 rounded-full hover:bg-primary hover:text-white transition">Bizimle İletişime Geçin</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hizmetlerimiz Bölümü -->
+    <section id="hizmetler" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-16">
+                <h4 class="text-secondary font-bold tracking-wider uppercase mb-2">Uzmanlık Alanlarımız</h4>
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Evde Sunduğumuz Hizmetler</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hizmet 1 -->
+                <div class="bg-lightBlue rounded-2xl p-8 hover:shadow-2xl transition duration-300 group border border-gray-100">
+                    <div class="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center text-primary text-3xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Serum ve Enjeksiyon</h3>
+                    <p class="text-gray-600">Doktorunuzun reçete ettiği serum, IM (kas içi), IV (damar içi) tüm enjeksiyon işlemleriniz evinizde güvenle uygulanır.</p>
+                </div>
+
+                <!-- Hizmet 2 -->
+                <div class="bg-lightBlue rounded-2xl p-8 hover:shadow-2xl transition duration-300 group border border-gray-100">
+                    <div class="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center text-primary text-3xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Evde Kan Alma</h3>
+                    <p class="text-gray-600">Laboratuvar tahlilleriniz için kan ve diğer numuneler evinizden alınarak anlaşmalı laboratuvarlara ulaştırılır.</p>
+                </div>
+
+                <!-- Hizmet 3 -->
+                <div class="bg-lightBlue rounded-2xl p-8 hover:shadow-2xl transition duration-300 group border border-gray-100">
+                    <div class="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center text-primary text-3xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-band-aid"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Yara Bakımı ve Pansuman</h3>
+                    <p class="text-gray-600">Ameliyat sonrası yaralar, yatak yaraları veya diyabetik ayak yaraları için profesyonel pansuman hizmeti.</p>
+                </div>
+
+                <!-- Hizmet 4 -->
+                <div class="bg-lightBlue rounded-2xl p-8 hover:shadow-2xl transition duration-300 group border border-gray-100">
+                    <div class="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center text-primary text-3xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Hasta Bakımı</h3>
+                    <p class="text-gray-600">Yaşlı, yatalak veya ameliyatlı hastalarımızın günlük yaşam aktivitelerini destekleyen profesyonel bakım.</p>
+                </div>
+
+                <!-- Hizmet 5 -->
+                <div class="bg-lightBlue rounded-2xl p-8 hover:shadow-2xl transition duration-300 group border border-gray-100">
+                    <div class="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center text-primary text-3xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Sonda Takma / Çıkarma</h3>
+                    <p class="text-gray-600">İdrar sondası veya beslenme sondası takma, değiştirme ve çıkarma işlemleri steril koşullarda yapılır.</p>
+                </div>
+
+                <!-- Hizmet 6 -->
+                <div class="bg-lightBlue rounded-2xl p-8 hover:shadow-2xl transition duration-300 group border border-gray-100">
+                    <div class="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center text-primary text-3xl mb-6 group-hover:bg-primary group-hover:text-white transition">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Vital Bulgular Takibi</h3>
+                    <p class="text-gray-600">Tansiyon, ateş, nabız, şeker ölçümü ve oksijen doygunluğu gibi değerlerinizin düzenli takibi ve raporlanması.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim / Footer -->
+    <footer id="iletisim" class="bg-primary text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Marka & Açıklama -->
+                <div>
+                    <a href="#" class="text-2xl font-bold text-white flex items-center mb-6">
+                        <i class="fas fa-heartbeat text-secondary text-3xl mr-2"></i>
+                        ŞİFAHANE<span class="font-light ml-2 text-xl mt-1">SAĞLIK KABİNİ</span>
+                    </a>
+                    <p class="text-gray-300 mb-6">
+                        "Siz arayın biz gelelim, tedavinizi evinizde yapalım." Gaziantep'te güvenilir, hızlı ve şefkatli evde sağlık hizmetleri.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-secondary transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-secondary transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-secondary transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Hızlı Linkler -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 border-b border-gray-600 pb-2 inline-block">Hızlı Bağlantılar</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-secondary transition"><i class="fas fa-chevron-right text-xs mr-2 text-secondary"></i> Ana Sayfa</a></li>
+                        <li><a href="#hakkimizda" class="hover:text-secondary transition"><i class="fas fa-chevron-right text-xs mr-2 text-secondary"></i> Hakkımızda</a></li>
+                        <li><a href="#hizmetler" class="hover:text-secondary transition"><i class="fas fa-chevron-right text-xs mr-2 text-secondary"></i> Hizmetlerimiz</a></li>
+                        <li><a href="#iletisim" class="hover:text-secondary transition"><i class="fas fa-chevron-right text-xs mr-2 text-secondary"></i> İletişim</a></li>
+                    </ul>
+                </div>
+
+                <!-- İletişim Bilgileri ve QR Kod -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 border-b border-gray-600 pb-2 inline-block">Bize Ulaşın</h3>
+                    <ul class="space-y-4 text-gray-300 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-secondary mt-1 mr-3 text-lg"></i>
+                            <span>Dündarlı(Kuzeyşehir) mah. 7.etap 2.Bölge 2. Kısım T5 No:11F (ŞOK MARKET BİTİŞİĞİ)<br>27500 Şehitkamil / Gaziantep</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt text-secondary mt-1 mr-3 text-lg"></i>
+                            <a href="tel:+905474272327" class="hover:text-white transition">0 547 427 23 27</a>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-secondary mt-1 mr-3 text-lg"></i>
+                            <a href="mailto:info@sifahanesaglikkabini.com" class="hover:text-white transition">info@sifahanesaglikkabini.com</a>
+                        </li>
+                    </ul>
+                    
+                    <!-- Konum QR Kodu -->
+                    <div class="flex items-center bg-white bg-opacity-10 p-3 rounded-lg max-w-sm">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://maps.google.com/?q=Dündarlı(Kuzeyşehir)+mah.+7.etap+2.Bölge+2.+Kısım+T5+No:11F+Şehitkamil/Gaziantep" alt="Konum QR Kod" class="w-16 h-16 rounded mr-4 bg-white p-1">
+                        <div class="text-xs text-gray-300">
+                            <span class="font-bold text-white block text-sm mb-1">Konum için okutun</span>
+                            Akıllı telefonunuzun kamerasıyla tarayarak hızlıca yol tarifi alabilirsiniz.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alt Copyright -->
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2026 Şifahane Sağlık Kabini. Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Sabit Butonu -->
+    <a href="https://wa.me/905474272327" target="_blank" class="whatsapp-btn fixed bottom-6 right-6 bg-whatsapp text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl z-50 hover:bg-green-600 transition">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Mobil Menü JavaScript -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
